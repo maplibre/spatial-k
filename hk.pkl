@@ -1,6 +1,6 @@
-amends "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Config.pkl"
+amends "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl"
 
-import "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Builtins.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Builtins.pkl"
 
 // Shared by the pre-commit, check, and fix hooks hk derives from this map.
 steps {
@@ -9,6 +9,7 @@ steps {
 
   // linters
   ["jactionlint"] = Builtins.jactionlint
+  ["hk_validate"] = Builtins.hk_validate
 
   ["detekt"] {
     glob = List("**/src/commonMain/kotlin/**/*.kt")
