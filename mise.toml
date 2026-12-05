@@ -17,11 +17,11 @@ postinstall = [
 
 [tools]
 "core:java" = "temurin-25.0.5.1+2.0.LTS"
-"aqua:dprint/dprint" = "0.65.0"
-"aqua:jdx/hk" = "2.14.0"
-"core:node" = "26.13.1"
-"aqua:pnpm/pnpm" = "12.23.0"
-"aqua:jdx/jactionlint" = "2.6.0"
+"aqua:dprint/dprint" = "0.66.1"
+"aqua:jdx/hk" = "2.15.0"
+"core:node" = "26.14.0"
+"aqua:pnpm/pnpm" = "12.26.0"
+"aqua:jdx/jactionlint" = "2.7.0"
 
 [tasks.build]
 description = "Build and check all targets"
