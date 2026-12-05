@@ -92,7 +92,18 @@ jobs:
         run: |
           GRADLE_VERSION=$(grep distributionUrl gradle/wrapper/gradle-wrapper.properties \
             | sed 's/.*gradle-\(.*\)-bin\.zip.*/\1/')
-          mise x "gradle@$GRADLE_VERSION" -- gradle wrapper --gradle-version "$GRADLE_VERSION"
+          # Dummy Groovy settings so this does not load the repo's Kotlin
+          # settings/buildSrc (those resolve kotlin-dsl from Maven Central and
+          # 429 on cold CI; https://github.com/gradle/gradle/issues/39083).
+          tmp=$(mktemp -d)
+          cp -a gradle "$tmp/gradle"
+          cp gradlew gradlew.bat "$tmp/"
+          printf 'rootProject.name = "wrapper-check"\n' > "$tmp/settings.gradle"
+          mise x "gradle@$GRADLE_VERSION" -- gradle -p "$tmp" wrapper \
+            --gradle-version "$GRADLE_VERSION"
+          cp -a "$tmp/gradle/wrapper/." gradle/wrapper/
+          cp "$tmp/gradlew" gradlew
+          cp "$tmp/gradlew.bat" gradlew.bat
           git diff --exit-code gradle/wrapper/ gradlew gradlew.bat
       - name: Verify yarn lockfile integrity
         env:
