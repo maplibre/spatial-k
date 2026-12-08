@@ -53,12 +53,13 @@ internal class QuantityFormat<Q, U>(
         for (entry in entries) {
             if (entry is FormatEntry.Compound) {
                 require(entry.parts.size >= 2) { "A compound must have at least 2 parts." }
-                entry.parts.zipWithNext { larger, smaller ->
-                    require(larger.unit > smaller.unit) {
-                        "Compound parts must be in strictly descending unit size, but " +
-                            "'${smaller.symbol}' is not smaller than '${larger.symbol}'."
+                val _ =
+                    entry.parts.zipWithNext { larger, smaller ->
+                        require(larger.unit > smaller.unit) {
+                            "Compound parts must be in strictly descending unit size, but " +
+                                "'${smaller.symbol}' is not smaller than '${larger.symbol}'."
+                        }
                     }
-                }
             }
             for (part in entry.parts) {
                 for (symbol in listOf(part.symbol) + part.aliases) {
