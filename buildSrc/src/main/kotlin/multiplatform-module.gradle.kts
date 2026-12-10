@@ -1,8 +1,6 @@
 @file:OptIn(ExperimentalWasmDsl::class)
 
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
-import org.jetbrains.kotlin.gradle.internal.platform.wasm.WasmPlatforms.wasmJs
-import org.jetbrains.kotlin.gradle.internal.platform.wasm.WasmPlatforms.wasmWasi
 
 plugins { id("base-module") }
 
@@ -29,7 +27,6 @@ kotlin {
     linuxX64()
     linuxArm64()
     watchosSimulatorArm64()
-    watchosArm32()
     watchosArm64()
     tvosSimulatorArm64()
     tvosArm64()
