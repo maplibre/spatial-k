@@ -33,7 +33,7 @@ public fun circle(center: Position, radius: Length, steps: Int = 64): Polygon {
     require(radius.isPositive) { "radius must be a positive value" }
 
     val ring = buildList {
-        (0..steps).map { step ->
+        (0..steps).forEach { step ->
             val fraction = step.toDouble() / steps
             add(center.offset(radius, Bearing.North - (360.degrees * fraction)))
         }

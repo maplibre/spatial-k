@@ -89,17 +89,17 @@ open class GeoJsonBenchmark {
     /** Benchmark serialization using kotlinx.serialization */
     @Benchmark
     fun serialization() {
-        featureCollection.toJson()
+        val _ = featureCollection.toJson()
     }
 
     /** Benchmark how fast kotlinx.serialization can encode a GeoJSON structure directly */
     @Benchmark
     fun baselineSerialization() {
-        Json.encodeToString(jsonObject)
+        val _ = Json.encodeToString(jsonObject)
     }
 
     @Benchmark
     fun deserialization() {
-        FeatureCollection.fromJson<Geometry?, JsonObject?>(jsonString)
+        val _ = FeatureCollection.fromJson<Geometry?, JsonObject?>(jsonString)
     }
 }
