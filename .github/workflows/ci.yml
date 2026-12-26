@@ -29,7 +29,7 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
-          version: 2026.12.12
+          version: 2026.12.18
       - run: ./gradlew version # TODO: remove this once we're confident in our config
       - run: ./gradlew "${{ matrix.task }}"
       - if: ${{ matrix.task == 'macosArm64Test' }}
@@ -48,7 +48,7 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
-          version: 2026.12.12
+          version: 2026.12.18
       - name: Run benchmark
         run: |
           echo '## Benchmark' >> "$GITHUB_STEP_SUMMARY"
@@ -62,7 +62,7 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
-          version: 2026.12.12
+          version: 2026.12.18
       - run: |
           # Parallel CI jobs share an egress IP, so Gradle's per-GET 429 retries
           # can still exhaust (https://github.com/gradle/gradle/issues/39083).
@@ -88,7 +88,7 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
-          version: 2026.12.12
+          version: 2026.12.18
       - run: |
           # Parallel CI jobs share an egress IP, so Gradle's per-GET 429 retries
           # can still exhaust (https://github.com/gradle/gradle/issues/39083).
@@ -111,7 +111,7 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
-          version: 2026.12.12
+          version: 2026.12.18
       - name: Verify gradle wrapper
         run: |
           GRADLE_VERSION=$(grep distributionUrl gradle/wrapper/gradle-wrapper.properties \
