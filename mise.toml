@@ -20,7 +20,7 @@ postinstall = [
 "aqua:dprint/dprint" = "0.67.2"
 "aqua:jdx/hk" = "2.18.0"
 "aqua:pnpm/pnpm" = "12.31.0"
-"aqua:jdx/jactionlint" = "2.7.2"
+"aqua:jdx/arbitre" = "3.1.0"
 "core:node" = "26.15.1"
 
 [tasks.build]

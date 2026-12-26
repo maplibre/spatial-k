@@ -8,7 +8,7 @@ steps {
   ["dprint"] = Builtins.dprint
 
   // linters
-  ["jactionlint"] = Builtins.jactionlint
+  ["arbitre"] = Builtins.arbitre
   ["hk_validate"] = Builtins.hk_validate
 
   ["detekt"] {
